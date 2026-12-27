@@ -1,0 +1,23 @@
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/bricolage-grotesque/600.css';
+@import '@fontsource/bricolage-grotesque/800.css';
+
+:root {
+  --night: #21142B; --deep: #160C1E; --cell: #38264A; --edge: #A98FB8; --paper: #FFF6E6; --comb: #FFF1D0;
+  --amber: #FFB627; --teal: #43D9C6; --strike: #FF7A66; --mist: #CDBBD6; --line: #4B3659;
+  --head: 'Bricolage Grotesque', 'Atkinson Hyperlegible', sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: 'Atkinson Hyperlegible', sans-serif; }
+h1, h2, h3, .head { font-family: var(--head); font-weight: 800; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, input, select { font-family: 'Atkinson Hyperlegible', sans-serif; font-weight: 700; }
+button { cursor: pointer; }
+button:active:not(:disabled) { transform: scale(.97); transition: transform 80ms; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+button:disabled { cursor: default; }
+a { color: var(--amber); }
+.team0 { --team: var(--amber); }
+.team1 { --team: var(--teal); }
+.icon { flex: none; }

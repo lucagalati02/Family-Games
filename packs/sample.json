@@ -1,0 +1,1401 @@
+{
+  "name": "Hive Mind Sample Pack",
+  "samplePoints": true,
+  "questions": [
+    {
+      "id": "q-houseplant",
+      "text": "Name something a houseplant would complain about if it could talk",
+      "answers": [
+        {
+          "text": "Not enough water",
+          "points": 31,
+          "accept": [
+            "no water",
+            "needs water",
+            "needs more water",
+            "thirsty",
+            "forgot to water me",
+            "you never water me"
+          ],
+          "reject": [
+            "too much water"
+          ]
+        },
+        {
+          "text": "Too much sun",
+          "points": 22,
+          "key": [
+            "sunburn"
+          ],
+          "accept": [
+            "too sunny",
+            "too much light",
+            "sunlight is too strong"
+          ]
+        },
+        {
+          "text": "The cat",
+          "points": 14,
+          "key": [
+            "cat"
+          ],
+          "accept": [
+            "kitty",
+            "feline"
+          ]
+        },
+        {
+          "text": "Wrong pot",
+          "points": 11,
+          "accept": [
+            "small pot",
+            "pot is too small",
+            "need a bigger pot",
+            "tiny pot"
+          ],
+          "full": true
+        },
+        {
+          "text": "Being ignored",
+          "points": 9,
+          "key": [
+            "ignored"
+          ],
+          "accept": [
+            "ignoring me",
+            "nobody talks to me",
+            "lonely",
+            "no attention"
+          ]
+        },
+        {
+          "text": "Bad music",
+          "points": 5,
+          "key": [
+            "music"
+          ],
+          "accept": [
+            "terrible songs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-kitchen",
+      "text": "Name something people make in the kitchen in December",
+      "answers": [
+        {
+          "text": "Gingerbread house",
+          "points": 34,
+          "key": [
+            "gingerbread"
+          ],
+          "accept": [
+            "cookie house"
+          ],
+          "reject": [
+            "house"
+          ]
+        },
+        {
+          "text": "Hot chocolate",
+          "points": 27,
+          "accept": [
+            "cocoa",
+            "hot cocoa"
+          ],
+          "reject": [
+            "chocolate"
+          ]
+        },
+        {
+          "text": "Sugar cookies",
+          "points": 16,
+          "key": [
+            "cookie"
+          ],
+          "accept": [
+            "christmas cookie",
+            "biscuits"
+          ]
+        },
+        {
+          "text": "Apple pie",
+          "points": 9,
+          "reject": [
+            "apple"
+          ],
+          "shared": [
+            "pie"
+          ]
+        },
+        {
+          "text": "Pumpkin pie",
+          "points": 8,
+          "key": [
+            "pumpkin"
+          ],
+          "shared": [
+            "pie"
+          ]
+        },
+        {
+          "text": "A big mess",
+          "points": 4,
+          "key": [
+            "mess"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-retriever",
+      "text": "Name a job a golden retriever would be terrible at",
+      "answers": [
+        {
+          "text": "Mail carrier",
+          "points": 36,
+          "key": [
+            "mailman",
+            "postman"
+          ],
+          "accept": [
+            "mail delivery",
+            "postal worker"
+          ]
+        },
+        {
+          "text": "Butcher",
+          "points": 24,
+          "key": [
+            "butcher"
+          ],
+          "accept": [
+            "meat cutter",
+            "deli worker"
+          ]
+        },
+        {
+          "text": "Security guard",
+          "points": 18,
+          "key": [
+            "guard"
+          ],
+          "accept": [
+            "security",
+            "bouncer",
+            "watchdog"
+          ]
+        },
+        {
+          "text": "Surgeon",
+          "points": 12,
+          "key": [
+            "surgeon"
+          ],
+          "accept": [
+            "doctor"
+          ]
+        },
+        {
+          "text": "Librarian",
+          "points": 8,
+          "key": [
+            "librarian"
+          ],
+          "accept": [
+            "library worker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-moon",
+      "text": "Name something you'd pack for a trip to the Moon",
+      "answers": [
+        {
+          "text": "Snacks",
+          "points": 31,
+          "key": [
+            "snack"
+          ],
+          "accept": [
+            "food",
+            "something to eat"
+          ]
+        },
+        {
+          "text": "Oxygen",
+          "points": 22,
+          "key": [
+            "oxygen"
+          ],
+          "accept": [
+            "air",
+            "air tank",
+            "oxygen tank"
+          ]
+        },
+        {
+          "text": "Space suit",
+          "points": 19,
+          "key": [
+            "spacesuit"
+          ],
+          "accept": [
+            "suit",
+            "astronaut suit"
+          ]
+        },
+        {
+          "text": "Camera",
+          "points": 15,
+          "key": [
+            "camera"
+          ],
+          "accept": [
+            "phone"
+          ]
+        },
+        {
+          "text": "Flag",
+          "points": 8,
+          "key": [
+            "flag"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-vacuum",
+      "text": "Name something a robot vacuum is afraid of",
+      "answers": [
+        {
+          "text": "Stairs",
+          "points": 33,
+          "key": [
+            "stair"
+          ],
+          "accept": [
+            "steps",
+            "staircase"
+          ]
+        },
+        {
+          "text": "Socks",
+          "points": 26,
+          "key": [
+            "sock"
+          ],
+          "accept": [
+            "dirty sock"
+          ]
+        },
+        {
+          "text": "Cables",
+          "points": 18,
+          "key": [
+            "cable",
+            "cord"
+          ],
+          "accept": [
+            "wire",
+            "charger"
+          ]
+        },
+        {
+          "text": "Dog mess",
+          "points": 12,
+          "key": [
+            "poop"
+          ],
+          "accept": [
+            "pet accident",
+            "dog poo"
+          ]
+        },
+        {
+          "text": "Water",
+          "points": 7,
+          "key": [
+            "water"
+          ],
+          "accept": [
+            "puddle",
+            "spill",
+            "liquid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-guests",
+      "text": "Name something you hide when guests arrive",
+      "answers": [
+        {
+          "text": "Laundry",
+          "points": 34,
+          "key": [
+            "laundry"
+          ],
+          "accept": [
+            "dirty clothes",
+            "washing"
+          ]
+        },
+        {
+          "text": "Dirty dishes",
+          "points": 27,
+          "key": [
+            "dish"
+          ],
+          "accept": [
+            "dirty plates"
+          ]
+        },
+        {
+          "text": "Bills",
+          "points": 14,
+          "key": [
+            "bill"
+          ],
+          "accept": [
+            "mail",
+            "paperwork"
+          ]
+        },
+        {
+          "text": "Snacks",
+          "points": 13,
+          "key": [
+            "snack"
+          ],
+          "accept": [
+            "good food",
+            "treats",
+            "candy"
+          ]
+        },
+        {
+          "text": "Yourself",
+          "points": 7,
+          "key": [
+            "yourself"
+          ],
+          "accept": [
+            "myself",
+            "me"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-snowday",
+      "text": "Name the first thing a kid does on a snow day",
+      "answers": [
+        {
+          "text": "Sleeps in",
+          "points": 31,
+          "key": [
+            "sleep"
+          ],
+          "accept": [
+            "stays in bed"
+          ]
+        },
+        {
+          "text": "Builds a snowman",
+          "points": 28,
+          "key": [
+            "snowman"
+          ]
+        },
+        {
+          "text": "Goes sledding",
+          "points": 19,
+          "key": [
+            "sled"
+          ],
+          "accept": [
+            "toboggan",
+            "tobogganing",
+            "sledging"
+          ]
+        },
+        {
+          "text": "Snowball fight",
+          "points": 13,
+          "key": [
+            "snowball"
+          ],
+          "accept": [
+            "throw snowballs"
+          ]
+        },
+        {
+          "text": "Watches TV",
+          "points": 7,
+          "key": [
+            "tv",
+            "television"
+          ],
+          "accept": [
+            "cartoons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-drumkit",
+      "text": "Name a place you'd never take a drum kit",
+      "answers": [
+        {
+          "text": "Library",
+          "points": 36,
+          "key": [
+            "library"
+          ]
+        },
+        {
+          "text": "Church",
+          "points": 20,
+          "key": [
+            "church"
+          ],
+          "accept": [
+            "chapel"
+          ]
+        },
+        {
+          "text": "Hospital",
+          "points": 18,
+          "key": [
+            "hospital"
+          ],
+          "accept": [
+            "clinic"
+          ]
+        },
+        {
+          "text": "The bath",
+          "points": 14,
+          "key": [
+            "bath",
+            "bathtub"
+          ],
+          "accept": [
+            "shower",
+            "bathroom"
+          ]
+        },
+        {
+          "text": "Funeral",
+          "points": 9,
+          "key": [
+            "funeral"
+          ],
+          "accept": [
+            "memorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-zombie",
+      "text": "Name something a zombie would put on a shopping list",
+      "answers": [
+        {
+          "text": "Brains",
+          "points": 42,
+          "key": [
+            "brain"
+          ]
+        },
+        {
+          "text": "Deodorant",
+          "points": 18,
+          "key": [
+            "deodorant"
+          ],
+          "accept": [
+            "perfume",
+            "air freshener"
+          ]
+        },
+        {
+          "text": "Bandages",
+          "points": 14,
+          "key": [
+            "bandage"
+          ],
+          "accept": [
+            "band aids",
+            "first aid kit"
+          ]
+        },
+        {
+          "text": "Toothbrush",
+          "points": 12,
+          "key": [
+            "toothbrush",
+            "toothpaste"
+          ]
+        },
+        {
+          "text": "New clothes",
+          "points": 9,
+          "accept": [
+            "clothes",
+            "shirt",
+            "pants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-lazy",
+      "text": "Name something people do the long way just to avoid getting up",
+      "answers": [
+        {
+          "text": "Reach for the remote",
+          "points": 33,
+          "key": [
+            "remote"
+          ]
+        },
+        {
+          "text": "Shout across the house",
+          "points": 24,
+          "key": [
+            "shout",
+            "yell"
+          ],
+          "accept": [
+            "call out",
+            "scream"
+          ]
+        },
+        {
+          "text": "Text someone at home",
+          "points": 18,
+          "key": [
+            "text"
+          ],
+          "accept": [
+            "send a message"
+          ]
+        },
+        {
+          "text": "Use their feet",
+          "points": 14,
+          "key": [
+            "feet"
+          ],
+          "accept": [
+            "use toes"
+          ]
+        },
+        {
+          "text": "Wait for someone",
+          "points": 8,
+          "key": [
+            "wait"
+          ],
+          "accept": [
+            "ask someone",
+            "ask for help"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-alarm",
+      "text": "Name something people say to their alarm clock",
+      "answers": [
+        {
+          "text": "Five more minutes",
+          "points": 38,
+          "key": [
+            "five more",
+            "5 more"
+          ],
+          "accept": [
+            "snooze",
+            "a few more minutes"
+          ]
+        },
+        {
+          "text": "Shut up",
+          "points": 27,
+          "key": [
+            "shut"
+          ],
+          "accept": [
+            "be quiet",
+            "hush"
+          ]
+        },
+        {
+          "text": "Already?",
+          "points": 17,
+          "key": [
+            "already"
+          ],
+          "accept": [
+            "no way",
+            "so soon"
+          ]
+        },
+        {
+          "text": "I hate you",
+          "points": 11,
+          "key": [
+            "hate"
+          ]
+        },
+        {
+          "text": "Not today",
+          "points": 5,
+          "reject": [
+            "today"
+          ],
+          "full": true
+        }
+      ]
+    },
+    {
+      "id": "q-fridge",
+      "text": "Name something found at the very back of the fridge",
+      "answers": [
+        {
+          "text": "Mouldy leftovers",
+          "points": 32,
+          "key": [
+            "leftover"
+          ],
+          "accept": [
+            "old food",
+            "mouldy food",
+            "moldy food"
+          ]
+        },
+        {
+          "text": "Old sauce jar",
+          "points": 23,
+          "key": [
+            "sauce",
+            "jar"
+          ],
+          "accept": [
+            "condiments",
+            "ketchup",
+            "mustard"
+          ]
+        },
+        {
+          "text": "Sad vegetables",
+          "points": 19,
+          "key": [
+            "vegetable",
+            "veggies"
+          ],
+          "accept": [
+            "lettuce",
+            "carrot",
+            "cucumber"
+          ]
+        },
+        {
+          "text": "Expired milk",
+          "points": 14,
+          "key": [
+            "milk"
+          ],
+          "accept": [
+            "sour milk"
+          ]
+        },
+        {
+          "text": "Mystery container",
+          "points": 9,
+          "key": [
+            "container",
+            "tupperware"
+          ],
+          "accept": [
+            "mystery box"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-meeting",
+      "text": "Name something people pretend to do during a video call",
+      "answers": [
+        {
+          "text": "Listen",
+          "points": 34,
+          "key": [
+            "listen"
+          ],
+          "accept": [
+            "pay attention",
+            "paying attention"
+          ]
+        },
+        {
+          "text": "Take notes",
+          "points": 23,
+          "key": [
+            "note"
+          ],
+          "accept": [
+            "write it down"
+          ]
+        },
+        {
+          "text": "Have a bad connection",
+          "points": 19,
+          "key": [
+            "connection",
+            "internet",
+            "wifi"
+          ],
+          "accept": [
+            "frozen screen",
+            "freeze"
+          ]
+        },
+        {
+          "text": "Look at the camera",
+          "points": 12,
+          "key": [
+            "camera"
+          ],
+          "accept": [
+            "eye contact"
+          ]
+        },
+        {
+          "text": "Wear pants",
+          "points": 9,
+          "key": [
+            "pants",
+            "trousers"
+          ],
+          "accept": [
+            "getting dressed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-dragon",
+      "text": "Name a problem with owning a pet dragon",
+      "answers": [
+        {
+          "text": "It breathes fire",
+          "points": 39,
+          "key": [
+            "fire"
+          ],
+          "accept": [
+            "burns everything",
+            "burn the house down"
+          ]
+        },
+        {
+          "text": "Feeding it",
+          "points": 22,
+          "key": [
+            "food",
+            "feed"
+          ],
+          "accept": [
+            "eats a lot",
+            "hungry"
+          ]
+        },
+        {
+          "text": "Too big",
+          "points": 17,
+          "key": [
+            "big",
+            "huge"
+          ],
+          "accept": [
+            "size",
+            "no room",
+            "space"
+          ]
+        },
+        {
+          "text": "Cleaning up after it",
+          "points": 12,
+          "key": [
+            "poop",
+            "clean"
+          ],
+          "accept": [
+            "mess"
+          ]
+        },
+        {
+          "text": "Neighbours complain",
+          "points": 6,
+          "key": [
+            "neighbour",
+            "neighbor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-pirate",
+      "text": "Name something a pirate would be bad at on a first date",
+      "answers": [
+        {
+          "text": "Table manners",
+          "points": 29,
+          "key": [
+            "manners"
+          ],
+          "accept": [
+            "eating politely"
+          ]
+        },
+        {
+          "text": "Sharing the bill",
+          "points": 24,
+          "key": [
+            "bill"
+          ],
+          "accept": [
+            "paying",
+            "splitting the check"
+          ]
+        },
+        {
+          "text": "Small talk",
+          "points": 21,
+          "key": [
+            "talk"
+          ],
+          "accept": [
+            "conversation"
+          ]
+        },
+        {
+          "text": "Smelling nice",
+          "points": 15,
+          "key": [
+            "smell"
+          ],
+          "accept": [
+            "hygiene",
+            "showering"
+          ]
+        },
+        {
+          "text": "Sharing treasure",
+          "points": 7,
+          "key": [
+            "treasure",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-wedding",
+      "text": "Name something that could go wrong at a wedding",
+      "answers": [
+        {
+          "text": "Lost rings",
+          "points": 30,
+          "key": [
+            "ring"
+          ]
+        },
+        {
+          "text": "It rains",
+          "points": 25,
+          "key": [
+            "rain"
+          ],
+          "accept": [
+            "bad weather",
+            "storm"
+          ]
+        },
+        {
+          "text": "Someone objects",
+          "points": 18,
+          "key": [
+            "object"
+          ],
+          "accept": [
+            "objection"
+          ]
+        },
+        {
+          "text": "The cake falls",
+          "points": 15,
+          "key": [
+            "cake"
+          ]
+        },
+        {
+          "text": "Late bride or groom",
+          "points": 9,
+          "key": [
+            "late"
+          ],
+          "accept": [
+            "bride does not show",
+            "runaway bride",
+            "groom does not show"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-cat-boss",
+      "text": "Name a rule there would be if a cat ran the office",
+      "answers": [
+        {
+          "text": "Naps are required",
+          "points": 37,
+          "key": [
+            "nap"
+          ],
+          "accept": [
+            "sleep at work",
+            "sleeping"
+          ]
+        },
+        {
+          "text": "Knock things off desks",
+          "points": 24,
+          "key": [
+            "knock"
+          ],
+          "accept": [
+            "push things off tables"
+          ]
+        },
+        {
+          "text": "Fish for lunch",
+          "points": 17,
+          "key": [
+            "fish"
+          ],
+          "accept": [
+            "tuna"
+          ]
+        },
+        {
+          "text": "Boxes to sit in",
+          "points": 11,
+          "key": [
+            "box"
+          ]
+        },
+        {
+          "text": "No dogs",
+          "points": 8,
+          "key": [
+            "dog"
+          ],
+          "accept": [
+            "ban dogs"
+          ],
+          "reject": [
+            "dogs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-camping",
+      "text": "Name something that ruins a camping trip",
+      "answers": [
+        {
+          "text": "Rain",
+          "points": 35,
+          "key": [
+            "rain"
+          ],
+          "accept": [
+            "bad weather",
+            "storm"
+          ]
+        },
+        {
+          "text": "Bugs",
+          "points": 27,
+          "key": [
+            "bug",
+            "mosquito"
+          ],
+          "accept": [
+            "insects",
+            "flies"
+          ]
+        },
+        {
+          "text": "Bears",
+          "points": 16,
+          "key": [
+            "bear"
+          ],
+          "accept": [
+            "wild animals"
+          ]
+        },
+        {
+          "text": "No phone signal",
+          "points": 11,
+          "key": [
+            "signal",
+            "wifi",
+            "internet"
+          ],
+          "accept": [
+            "no reception"
+          ],
+          "reject": [
+            "phone"
+          ]
+        },
+        {
+          "text": "Forgot the tent",
+          "points": 8,
+          "key": [
+            "tent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-elevator",
+      "text": "Name something awkward that happens in a lift",
+      "answers": [
+        {
+          "text": "Silence",
+          "points": 28,
+          "key": [
+            "silence",
+            "quiet"
+          ],
+          "accept": [
+            "nobody talks"
+          ]
+        },
+        {
+          "text": "Someone farts",
+          "points": 25,
+          "key": [
+            "fart"
+          ],
+          "accept": [
+            "bad smell"
+          ]
+        },
+        {
+          "text": "It gets stuck",
+          "points": 21,
+          "key": [
+            "stuck"
+          ],
+          "accept": [
+            "breaks down"
+          ]
+        },
+        {
+          "text": "Wrong floor",
+          "points": 14,
+          "key": [
+            "floor"
+          ],
+          "accept": [
+            "wrong button"
+          ]
+        },
+        {
+          "text": "Small talk",
+          "points": 8,
+          "key": [
+            "talk"
+          ],
+          "accept": [
+            "chit chat",
+            "conversation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-superhero",
+      "text": "Name a really useless superpower",
+      "answers": [
+        {
+          "text": "Turning into a potato",
+          "points": 27,
+          "key": [
+            "potato"
+          ]
+        },
+        {
+          "text": "Knowing the time",
+          "points": 22,
+          "key": [
+            "time"
+          ]
+        },
+        {
+          "text": "Invisible when alone",
+          "points": 20,
+          "key": [
+            "invisible"
+          ],
+          "accept": [
+            "invisibility"
+          ]
+        },
+        {
+          "text": "Very slow flying",
+          "points": 16,
+          "key": [
+            "fly",
+            "flying"
+          ]
+        },
+        {
+          "text": "Talking to socks",
+          "points": 10,
+          "key": [
+            "sock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-gym",
+      "text": "Name an excuse for skipping the gym",
+      "answers": [
+        {
+          "text": "Too tired",
+          "points": 33,
+          "key": [
+            "tired"
+          ],
+          "accept": [
+            "exhausted",
+            "sleepy"
+          ]
+        },
+        {
+          "text": "No time",
+          "points": 25,
+          "key": [
+            "busy",
+            "time"
+          ]
+        },
+        {
+          "text": "Sore muscles",
+          "points": 18,
+          "key": [
+            "sore"
+          ],
+          "accept": [
+            "hurt",
+            "injury",
+            "injured"
+          ]
+        },
+        {
+          "text": "Bad weather",
+          "points": 14,
+          "key": [
+            "weather",
+            "rain"
+          ],
+          "accept": [
+            "too cold",
+            "snow"
+          ]
+        },
+        {
+          "text": "Laundry day",
+          "points": 7,
+          "key": [
+            "laundry"
+          ],
+          "accept": [
+            "no clean clothes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-teacher",
+      "text": "Name something you'd never want to hear a pilot announce",
+      "answers": [
+        {
+          "text": "We're crashing",
+          "points": 36,
+          "key": [
+            "crash",
+            "crashing"
+          ],
+          "accept": [
+            "we are going down"
+          ]
+        },
+        {
+          "text": "Out of fuel",
+          "points": 27,
+          "key": [
+            "fuel",
+            "gas"
+          ]
+        },
+        {
+          "text": "How do I fly this",
+          "points": 18,
+          "accept": [
+            "first time flying",
+            "first day",
+            "how does this work"
+          ]
+        },
+        {
+          "text": "Engine trouble",
+          "points": 12,
+          "key": [
+            "engine"
+          ]
+        },
+        {
+          "text": "I'm sleepy",
+          "points": 5,
+          "key": [
+            "sleepy",
+            "nap"
+          ],
+          "accept": [
+            "tired"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-island",
+      "text": "Name something you would miss on a desert island",
+      "answers": [
+        {
+          "text": "Phone",
+          "points": 34,
+          "key": [
+            "phone"
+          ],
+          "accept": [
+            "mobile",
+            "smartphone"
+          ]
+        },
+        {
+          "text": "Family and friends",
+          "points": 26,
+          "key": [
+            "family",
+            "friend"
+          ],
+          "accept": [
+            "people"
+          ]
+        },
+        {
+          "text": "Shower",
+          "points": 16,
+          "key": [
+            "shower"
+          ],
+          "accept": [
+            "hot water",
+            "bath"
+          ]
+        },
+        {
+          "text": "Coffee",
+          "points": 13,
+          "key": [
+            "coffee"
+          ]
+        },
+        {
+          "text": "Your bed",
+          "points": 9,
+          "key": [
+            "bed"
+          ],
+          "accept": [
+            "pillow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-birthday",
+      "text": "Name a gift nobody really wants",
+      "answers": [
+        {
+          "text": "Socks",
+          "points": 37,
+          "key": [
+            "sock"
+          ]
+        },
+        {
+          "text": "Soap",
+          "points": 22,
+          "key": [
+            "soap"
+          ],
+          "accept": [
+            "bath set",
+            "bubble bath"
+          ]
+        },
+        {
+          "text": "A candle",
+          "points": 17,
+          "key": [
+            "candle"
+          ]
+        },
+        {
+          "text": "Underwear",
+          "points": 14,
+          "key": [
+            "underwear"
+          ],
+          "accept": [
+            "pants",
+            "boxers"
+          ]
+        },
+        {
+          "text": "Fruitcake",
+          "points": 7,
+          "key": [
+            "fruitcake",
+            "fruit cake"
+          ]
+        }
+      ]
+    }
+  ]
+}

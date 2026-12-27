@@ -8,7 +8,9 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 export function preparePaths() {
   const data = process.env.HIVE_DATA ?? join(root, 'data');
   mkdirSync(join(data, 'packs'), { recursive: true });
-  const sample = join(data, 'packs', 'sample.json');
-  if (!existsSync(sample)) copyFileSync(join(root, 'packs', 'sample.json'), sample);
-  return { modelDir: process.env.HIVE_MODEL ?? join(root, 'models'), publicDir: join(root, 'public'), packPath: process.env.HIVE_PACK ?? sample, dbPath: join(data, 'game.sqlite') };
+  for (const name of ['protoqa.json', 'sample.json']) {
+    const copy = join(data, 'packs', name);
+    if (!existsSync(copy)) copyFileSync(join(root, 'packs', name), copy);
+  }
+  return { modelDir: process.env.HIVE_MODEL ?? join(root, 'models'), publicDir: join(root, 'public'), packPath: process.env.HIVE_PACK ?? join(data, 'packs', 'protoqa.json'), dbPath: join(data, 'game.sqlite') };
 }

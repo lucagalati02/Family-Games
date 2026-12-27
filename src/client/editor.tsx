@@ -2,7 +2,18 @@ import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import './base.css';
 import './editor.css';
-import { checkPack, suggestWordings, type Answer, type Pack, type Question } from '../pack/rules.ts';
+import { checkPack, suggestWordings, QUESTIONS_NEEDED, type Answer, type Pack, type Question } from '../pack/rules.ts';
+
+/** How many questions the side list shows at once; search narrows it. */
+const SHOWN = 100;
+
+/** Problems in one question, remembered until it changes, so big packs stay quick to edit. */
+const checked = new WeakMap<Question, string[]>();
+function questionProblems(q: Question): string[] {
+  let found = checked.get(q);
+  if (!found) checked.set(q, (found = checkPack({ name: '', questions: [q] }).filter((p) => !p.startsWith('A game needs'))));
+  return found;
+}
 
 type Field = 'key' | 'accept' | 'reject' | 'shared';
 const LABELS: Record<Field, string> = {
@@ -17,6 +28,7 @@ function App() {
   const [index, setIndex] = useState(0);
   const [saved, setSaved] = useState('');
   const [dirty, setDirty] = useState(false);
+  const [search, setSearch] = useState('');
   useEffect(() => { void fetch('/api/pack').then((r) => r.json()).then(setPack); }, []);
   useEffect(() => {
     const warn = (e: Event) => { if (dirty) e.preventDefault(); };
@@ -26,14 +38,20 @@ function App() {
   if (!pack) return <p>Loading…</p>;
 
   const edit = (change: (p: Pack) => void) => {
-    const next = structuredClone(pack);
+    // Copy only the question being edited.
+    const next = { ...pack, questions: pack.questions.slice() };
+    if (next.questions[index]) next.questions[index] = structuredClone(next.questions[index]);
     change(next);
     setPack(next);
     setDirty(true);
     setSaved('');
   };
   const q: Question | undefined = pack.questions[index];
-  const problems = checkPack(pack);
+  // The server checks the whole pack again when saving.
+  const problems = pack.questions.flatMap(questionProblems).slice(0, 20);
+  if (pack.questions.length < QUESTIONS_NEEDED) problems.push(`A game needs at least ${QUESTIONS_NEEDED} questions.`);
+  const wanted = search.trim().toLowerCase();
+  const matches = pack.questions.map((x, i) => [x, i] as const).filter(([x]) => x.text.toLowerCase().includes(wanted));
   const save = async () => {
     const response = await fetch('/api/pack', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(pack) });
     if (response.ok) { setDirty(false); setSaved('Saved. The game picks it up when the room next opens.'); }
@@ -44,8 +62,10 @@ function App() {
     <div class="editor">
       <nav>
         <h1>{pack.name}</h1>
-        {pack.questions.map((x, i) => <button class={i === index ? 'on' : ''} onClick={() => setIndex(i)}>{x.text || 'New question'}</button>)}
-        <button onClick={() => { edit((p) => p.questions.push({ id: `q-${Date.now().toString(36)}`, text: '', answers: [3, 2, 1].map((n) => ({ text: '', points: n })) })); setIndex(pack.questions.length); }}>+ Add a question</button>
+        <input aria-label="Search questions" placeholder={`Search ${pack.questions.length} questions`} value={search} onInput={(e) => setSearch(e.currentTarget.value)} />
+        {matches.slice(0, SHOWN).map(([x, i]) => <button key={x.id} class={i === index ? 'on' : ''} onClick={() => setIndex(i)}>{x.text || 'New question'}</button>)}
+        {matches.length > SHOWN && <p>{matches.length - SHOWN} more. Search to find them.</p>}
+        <button onClick={() => { edit((p) => p.questions.push({ id: `q-${Date.now().toString(36)}`, text: '', answers: [3, 2, 1].map((n) => ({ text: '', points: n })) })); setIndex(pack.questions.length); setSearch(''); }}>+ Add a question</button>
       </nav>
       <main>
         <div class="bar">

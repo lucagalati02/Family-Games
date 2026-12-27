@@ -14,6 +14,7 @@ import { seeded } from '../helpers.ts';
 const shots = process.env.SHOTS ?? 'data/e2e-shots';
 mkdirSync(shots, { recursive: true });
 process.env.HIVE_DATA = mkdtempSync(join(tmpdir(), 'hive-e2e-'));
+process.env.HIVE_PACK = 'packs/sample.json';
 
 const app = await startApp({ port: 0, ...preparePaths(), resume: false, rng: seeded(4) });
 const engine = app.engine;

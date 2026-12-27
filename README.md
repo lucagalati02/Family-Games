@@ -31,6 +31,12 @@ mobile data and VPNs, or use a phone hotspot for everyone.
 
 ## Questions
 
+The game starts with `packs/protoqa.json`: 8,767 Family Feud survey questions with real answer
+counts, converted from [ProtoQA](https://github.com/iesl/protoqa-data) (Boratko et al., 2020,
+CC BY 4.0) by `scripts/import-protoqa.ts`. They are fan-transcribed, so expect some typos, dated
+references and the odd grown-up question (**Skip** moves on). Most answers have no extra accepted
+wordings, so matching is less forgiving than with a hand-written pack.
+
 The sample pack in `packs/sample.json` has 24 original questions with **made-up sample points**.
 The game plays a copy in `data/packs/`, so your edits (including wordings accepted from the
 "Missed answers" list after a game) don't change the sample. Put more `.json` packs in

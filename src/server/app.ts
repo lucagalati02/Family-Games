@@ -131,6 +131,7 @@ export async function startApp(options: AppOptions) {
   }
 
   let timer: NodeJS.Timeout | undefined;
+  let closed = false;
   function schedule() {
     clearTimeout(timer);
     const due = engine.nextDeadline();
@@ -145,6 +146,7 @@ export async function startApp(options: AppOptions) {
 
   /** Saves, reschedules and tells every screen. */
   function changed(type: string, data: unknown) {
+    if (closed) return; // late disconnects while shutting down
     store.save(Date.now(), type, data, engine.state, engine.undoState);
     schedule();
     void broadcast();
@@ -335,6 +337,7 @@ export async function startApp(options: AppOptions) {
     engine,
     port,
     async close() {
+      closed = true;
       clearTimeout(timer);
       await new Promise<void>((resolve) => io.close(() => resolve()));
       store.close();

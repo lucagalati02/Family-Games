@@ -1,3 +1,5 @@
+import { matchAnswer, type MatchResult } from '../match/match.ts';
+import { loadMeaning } from '../match/meaning.ts';
 import { createServer, type IncomingMessage } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { readdirSync } from 'node:fs';
@@ -15,6 +17,8 @@ export interface AppOptions {
   publicDir: string;
   packPath: string;
   dbPath: string;
+  /** Folder holding the meaning model. Left out, or empty, step 5 is off. */
+  modelDir?: string;
   resume?: boolean;
   rng?: () => number;
 }
@@ -35,6 +39,8 @@ export function isHostRequest(req: IncomingMessage): boolean {
     (req.headers.origin == null || local(req.headers.origin));
 }
 
+const MEANING_BUDGET_MS = 300;
+
 export async function startApp(options: AppOptions) {
   const readPack = (path: string): Pack => {
     const pack = loadPack(path);
@@ -47,6 +53,10 @@ export async function startApp(options: AppOptions) {
   const store = new Store(options.dbPath);
   const saved = options.resume === false ? null : store.load(Date.now());
   if (saved && saved.state.phase !== 'setup') engine.restore(saved.state, saved.undo, Date.now());
+
+  const meaning = options.modelDir ? await loadMeaning(options.modelDir) : null;
+  /** Players whose answer is still being judged. The clock waits for them. */
+  const judging = new Set<string>();
 
   let chosenAddress: string | null = null;
   let phoneSeen = false;
@@ -90,7 +100,7 @@ export async function startApp(options: AppOptions) {
     const address = addresses.find((a) => a.address === chosenAddress)?.address ?? addresses[0]?.address ?? null;
     const base = `${address ?? 'localhost'}:${port}`;
     return {
-      addresses, address, base, phoneSeen,
+      addresses, address, base, phoneSeen, meaning: !!meaning,
       joinUrl: `http://${base}/j/${engine.state.room}`,
       qr: qr.svg,
       pack: {
@@ -126,6 +136,7 @@ export async function startApp(options: AppOptions) {
     const due = engine.nextDeadline();
     if (due == null) return;
     timer = setTimeout(() => {
+      if (judging.size) return; // answer() reschedules when it is done
       const now = Date.now();
       if (engine.tick(now)) changed('tick', null);
       else schedule();
@@ -137,6 +148,33 @@ export async function startApp(options: AppOptions) {
     store.save(Date.now(), type, data, engine.state, engine.undoState);
     schedule();
     void broadcast();
+    const question = engine.state.question;
+    if (question) meaning?.warm(question);
+  }
+
+  /** Judges a typed answer, asking the meaning model only when the simpler steps find nothing. */
+  async function answer(id: string, text: string): Promise<Result> {
+    const receivedAt = Date.now();
+    const question = engine.answering(id);
+    let verdictHint: MatchResult | undefined;
+    if (meaning && question && text.trim() && text.length <= 200 && !matchAnswer(text, question.answers).hits.length) {
+      if (judging.has(id)) return { ok: false, error: 'Still checking your last answer.' };
+      const before = engine.turnKey();
+      judging.add(id);
+      try {
+        const budget = new Promise<undefined>((done) => setTimeout(done, MEANING_BUDGET_MS, undefined));
+        verdictHint = await Promise.race([meaning.match(text, question), budget]);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        judging.delete(id);
+      }
+      if (engine.turnKey() !== before) {
+        schedule();
+        return { ok: false, error: 'That turn has already ended.' };
+      }
+    }
+    return engine.act(id, { type: 'answer', text, verdictHint }, receivedAt);
   }
 
   /** Copies only the expected fields, so phones can't smuggle anything in. */
@@ -254,13 +292,14 @@ export async function startApp(options: AppOptions) {
         reply(ack, result);
         changed('join', { id: result.id });
       });
-      socket.on('act', (raw, ack) => {
+      socket.on('act', async (raw, ack) => {
         const p = player();
         const action = playerAction(raw);
         if (!p || !action) return reply(ack, { ok: false, error: 'That didn’t work. Try again.' });
-        const result = engine.act(p.id, action, Date.now());
+        const result = action.type === 'answer' ? await answer(p.id, action.text) : engine.act(p.id, action, Date.now());
         reply(ack, result);
         if (result.ok) changed('act', { id: p.id, action });
+        else schedule();
       });
       socket.on('buzz', (ack) => {
         const p = player();

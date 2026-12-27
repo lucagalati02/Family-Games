@@ -12,6 +12,8 @@
     "editor": "node --import tsx src/editor/main.ts",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
+    "get-model": "node scripts/get-model.mjs",
+    "postinstall": "node scripts/get-model.mjs --optional",
     "test": "node --disable-warning=ExperimentalWarning --import tsx --test tests/*.test.ts",
     "e2e": "node scripts/build.mjs && node --disable-warning=ExperimentalWarning --import tsx tests/e2e/play.ts"
   },
@@ -19,6 +21,7 @@
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/bricolage-grotesque": "^6.0.1",
     "esbuild": "^0.28.2",
+    "onnxruntime-node": "1.31.1",
     "preact": "^11.3.0",
     "qrcode": "^1.5.4",
     "socket.io": "^4.8.4",

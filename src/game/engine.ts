@@ -518,7 +518,7 @@ export class GameEngine {
       case 'answer': {
         const text = String(action.text ?? '').trim().slice(0, MAX_ANSWER);
         if (!text) return no('Type an answer first.');
-        if (s.phase === 'speed') result = this.speedAnswer(id, text, now);
+        if (s.phase === 'speed') result = this.speedAnswer(id, text, now, action.verdictHint);
         else if (['faceoff', 'turn', 'steal'].includes(s.phase) && mine) this.judge(text, now, action.verdictHint);
         else return no('It’s not your turn.');
         break;
@@ -882,13 +882,14 @@ export class GameEngine {
     this.setTimer(s.rules.speedSeconds[speed.which] * 1000, now);
   }
 
-  private speedAnswer(id: string, text: string, now: number): Result {
+  private speedAnswer(id: string, text: string, now: number, hint?: MatchResult): Result {
     const s = this.state;
     const speed = s.speed!;
     if (id !== speed.players[speed.which]) return no('It’s not your turn.');
     const i = speed.current;
     const q = this.pack.questions.find((x) => x.id === speed.questions[i])!;
-    const match = matchAnswer(text, q.answers);
+    let match = matchAnswer(text, q.answers);
+    if (!match.hits.length && hint) match = hint;
     if (speed.which === 1) {
       const first = speed.answers[0][i];
       const repeat = first && (clean(first.text) === clean(text) ||
@@ -943,6 +944,24 @@ export class GameEngine {
     } else {
       s.phase = 'speedResult';
     }
+  }
+
+  // ---- matching by meaning ----
+
+  /** The question this player is answering right now, if any. */
+  answering(id: string): Question | null {
+    const s = this.state;
+    if (s.speed && s.phase === 'speed') {
+      if (s.speed.players[s.speed.which] !== id) return null;
+      return this.pack.questions.find((q) => q.id === s.speed!.questions[s.speed!.current]) ?? null;
+    }
+    return ['faceoff', 'turn', 'steal'].includes(s.phase) && s.activeId === id ? s.question : null;
+  }
+
+  /** Changes whenever the game moves on, so a late judgement is never applied to a new turn. */
+  turnKey(): string {
+    const s = this.state;
+    return [s.phase, s.activeId, s.question?.id, s.speed?.which, s.speed?.current, s.seq].join('|');
   }
 
   // ---- missed answers ----

@@ -6,10 +6,10 @@ on their phones. No app, no account, no internet needed once installed.
 
 ## Run it
 
-Needs [Node.js](https://nodejs.org) 22.13 or newer.
+Needs [Node.js](https://nodejs.org) 22.13 or newer on Windows, Linux or an Apple silicon Mac.
 
 ```sh
-npm install     # once, needs internet
+npm install     # once, needs internet; also downloads a 23 MB matching model
 npm start
 ```
 
@@ -21,6 +21,7 @@ and have everyone scan the code. Phones must be on the same Wi-Fi as the compute
 | `npm start -- --new` | Forget the saved game and start fresh |
 | `npm start -- --no-open` | Don't open a browser |
 | `PORT=8090 npm start` | Use another port |
+| `npm run get-model` | Retry the model download |
 | `npm run editor` | Edit questions and accepted wordings at `http://localhost:8081` |
 
 A game saved in the last 6 hours comes back, paused, when you start again.
@@ -37,9 +38,21 @@ The game plays a copy in `data/packs/`, so your edits (including wordings accept
 
 ## How answers are judged
 
-Clean up, same answer (word order and spaces don't matter), key phrase, then a small typo
-allowance. Each answer can list wordings that never count, and "not" or "no" must agree.
-Matching by meaning (step 5 of the design) is not built yet.
+Clean up, same answer (word order and spaces don't matter), key phrase, a small typo
+allowance, and last, meaning: a small model (all-MiniLM-L6-v2) running on the computer. It counts
+an answer only when it is confident and clearly prefers one, and gets 300 ms to decide. Each
+answer can list wordings that never count, and "not" or "no" must agree.
+
+On the test answers written for the sample pack (not collected from real players):
+
+| | Right answers counted | Wrong answers counted |
+| --- | --- | --- |
+| Set used to set the thresholds, without meaning | 209 of 218 | 2 of 149 |
+| Set used to set the thresholds, with meaning | 216 of 218 | 2 of 149 |
+| Second set of harder paraphrases, without meaning | 11 of 46 | 0 of 54 |
+| Second set of harder paraphrases, with meaning | 24 of 46 | 0 of 54 |
+
+Without the model (no internet at install, or an Intel Mac) the game runs on the first four steps.
 
 ## Code
 

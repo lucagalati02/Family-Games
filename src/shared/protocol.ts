@@ -7,6 +7,8 @@ export interface HostInfo {
   joinUrl: string;
   qr: string;
   phoneSeen: boolean;
+  /** Whether answers can also be matched by meaning. */
+  meaning: boolean;
   pack: { file: string; name: string; questions: number; samplePoints: boolean; files: string[] };
 }
 export interface HostState { view: View; host: HostInfo }

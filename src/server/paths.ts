@@ -10,5 +10,5 @@ export function preparePaths() {
   mkdirSync(join(data, 'packs'), { recursive: true });
   const sample = join(data, 'packs', 'sample.json');
   if (!existsSync(sample)) copyFileSync(join(root, 'packs', 'sample.json'), sample);
-  return { publicDir: join(root, 'public'), packPath: process.env.HIVE_PACK ?? sample, dbPath: join(data, 'game.sqlite') };
+  return { modelDir: process.env.HIVE_MODEL ?? join(root, 'models'), publicDir: join(root, 'public'), packPath: process.env.HIVE_PACK ?? sample, dbPath: join(data, 'game.sqlite') };
 }

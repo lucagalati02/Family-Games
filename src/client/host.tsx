@@ -200,7 +200,9 @@ function Setup({ view, host }: { view: View; host: HostInfo }) {
             host.address ? `Using Wi-Fi address ${host.address}` : 'Join a Wi-Fi network, then phones can connect',
             () => setPanel('address'))}
           {row(true, 'Question pack is ready', `${host.pack.name}${host.pack.samplePoints ? ', with made-up points' : ''}`, () => setPanel('pack'))}
-          {row(true, 'Smart matching is on', '“Gingerbread” counts for “Gingerbread house”')}
+          {row(true, 'Smart matching is on', host.meaning
+            ? '“Gingerbread” counts for “Gingerbread house”'
+            : 'Typos and key words count. For matching by meaning too, run “npm run get-model”')}
           <p class="note">This computer runs the whole game and never shows a hidden answer, so whoever sets it up can play too.</p>
         </div>
         <div style={{ flex: 1 }}>

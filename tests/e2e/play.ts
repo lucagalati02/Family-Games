@@ -2,6 +2,7 @@
  * Plays a whole game in real browsers: one TV page and phones.
  * Screenshots go to SHOTS (default data/e2e-shots).
  */
+import { copyFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,9 @@ import { seeded } from '../helpers.ts';
 const shots = process.env.SHOTS ?? 'data/e2e-shots';
 mkdirSync(shots, { recursive: true });
 process.env.HIVE_DATA = mkdtempSync(join(tmpdir(), 'hive-e2e-'));
-process.env.HIVE_PACK = 'packs/sample.json';
+// A throwaway copy: the game saves accepted answers into its pack.
+process.env.HIVE_PACK = join(process.env.HIVE_DATA, 'sample.json');
+copyFileSync('packs/sample.json', process.env.HIVE_PACK);
 
 const app = await startApp({ port: 0, ...preparePaths(), resume: false, rng: seeded(4) });
 const engine = app.engine;

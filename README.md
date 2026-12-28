@@ -50,6 +50,20 @@ allowance, and last, meaning: a small model (all-MiniLM-L6-v2) running on the co
 an answer only when it is confident and clearly prefers one, and gets 300 ms to decide. Each
 answer can list wordings that never count, and "not" or "no" must agree.
 
+### The AI judge (optional)
+
+```sh
+npm run get-llm   # once, downloads about 3 GB
+npm start
+```
+
+A small language model (Gemma 4 E2B) on the game computer then judges whatever the steps above
+can't place, so "netflix" counts for "Watch TV". Nothing leaves the computer. It needs about 4 GB
+of free memory, and takes a second or two on a computer without a graphics card. The setup screen
+says when it is on; it takes a few seconds to load after starting. It is generous on purpose: in
+testing it also let through about 1 in 6 of the wrong answers the other steps had rejected. To play
+without it, start with `HIVE_LLM=off npm start`.
+
 On the test answers written for the sample pack (not collected from real players):
 
 | | Right answers counted | Wrong answers counted |

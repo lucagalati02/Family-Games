@@ -15,7 +15,7 @@ export interface MatchAnswer {
   shared?: string[];
 }
 
-export type MatchStep = 'same' | 'key' | 'typo' | 'phrase' | 'meaning';
+export type MatchStep = 'same' | 'key' | 'typo' | 'phrase' | 'meaning' | 'llm';
 
 export interface MatchResult {
   /** Indices of the answers that matched. More than one means "be more specific". */
@@ -196,4 +196,10 @@ export function meaningCandidates(typed: string, answers: MatchAnswer[]): number
   return answers.flatMap((a, i) =>
     negated(tokens(a.text)) === negated(input) &&
     !(a.reject ?? []).some((r) => sameWords(input, tokens(r))) ? [i] : []);
+}
+
+/** "Pumpkin pie" is not "apple pie", however alike a model finds them. */
+export function otherKind(typed: string, answer: string): boolean {
+  const a = tokens(typed), b = tokens(answer);
+  return a.length === 2 && b.length === 2 && a[1] === b[1] && a[0] !== b[0];
 }

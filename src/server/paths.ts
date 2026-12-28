@@ -12,5 +12,5 @@ export function preparePaths() {
     const copy = join(data, 'packs', name);
     if (!existsSync(copy)) copyFileSync(join(root, 'packs', name), copy);
   }
-  return { modelDir: process.env.HIVE_MODEL ?? join(root, 'models'), publicDir: join(root, 'public'), packPath: process.env.HIVE_PACK ?? join(data, 'packs', 'protoqa.json'), dbPath: join(data, 'game.sqlite') };
+  return { llmFile: process.env.HIVE_LLM ?? join(root, 'models', 'judge.gguf'), modelDir: process.env.HIVE_MODEL ?? join(root, 'models'), publicDir: join(root, 'public'), packPath: process.env.HIVE_PACK ?? join(data, 'packs', 'protoqa.json'), dbPath: join(data, 'game.sqlite') };
 }

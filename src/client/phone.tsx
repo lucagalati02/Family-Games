@@ -16,12 +16,13 @@ const storage = {
 const socket = io({ auth: { role: 'phone', token: storage.get() }, autoConnect: false });
 
 interface Reply { ok: boolean; error?: string; id?: string; token?: string }
-/** Sends to the computer; fails after 3 seconds with no reply. */
+/** Sends to the computer; fails with no reply in time. Answers get longer: the judge may think. */
 function ask(event: 'act' | 'join' | 'buzz', data?: unknown): Promise<Reply> {
+  const wait = (data as { type?: string } | undefined)?.type === 'answer' ? 15_000 : 3000;
   return new Promise((resolve) => {
     const done = (error: unknown, reply: Reply) => resolve(error ? { ok: false, error: 'No reply.' } : reply);
-    if (data === undefined) socket.timeout(3000).emit(event, done);
-    else socket.timeout(3000).emit(event, data, done);
+    if (data === undefined) socket.timeout(wait).emit(event, done);
+    else socket.timeout(wait).emit(event, data, done);
   });
 }
 const act = (action: Record<string, unknown>) => ask('act', action);
@@ -386,7 +387,7 @@ function AnswerForm({ label, button, initial, fill }: { label: string; button: s
         onInput={(e) => setText(e.currentTarget.value)} /></label>
       {error && <p class="notice" role="alert">{error}</p>}
       <button class={`dark ${text.trim() ? '' : 'empty'}`} disabled={!text.trim() || state === 'sending'}>
-        {state === 'sending' ? 'Sending' : state === 'retry' ? 'Try again' : button}
+        {state === 'sending' ? 'Checking…' : state === 'retry' ? 'Try again' : button}
       </button>
     </form>
   );

@@ -9,6 +9,8 @@ export interface HostInfo {
   phoneSeen: boolean;
   /** Whether answers can also be matched by meaning. */
   meaning: boolean;
+  /** Whether a language model judges what the other steps cannot place. */
+  judge: boolean;
   pack: { file: string; name: string; questions: number; samplePoints: boolean; files: string[] };
 }
 export interface HostState { view: View; host: HostInfo }

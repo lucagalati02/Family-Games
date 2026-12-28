@@ -1,5 +1,6 @@
 import { matchAnswer, type MatchResult } from '../match/match.ts';
 import { loadMeaning } from '../match/meaning.ts';
+import { loadJudge, type Judge } from '../match/llm.ts';
 import { createServer, type IncomingMessage } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { readdirSync } from 'node:fs';
@@ -19,6 +20,8 @@ export interface AppOptions {
   dbPath: string;
   /** Folder holding the meaning model. Left out, or empty, step 5 is off. */
   modelDir?: string;
+  /** The language model file for step 6. Left out, or missing, the step is off. */
+  llmFile?: string;
   resume?: boolean;
   rng?: () => number;
 }
@@ -40,6 +43,8 @@ export function isHostRequest(req: IncomingMessage): boolean {
 }
 
 const MEANING_BUDGET_MS = 300;
+/** How long the language model may think before the answer is judged without it. */
+const JUDGE_BUDGET_MS = 10_000;
 
 export async function startApp(options: AppOptions) {
   const readPack = (path: string): Pack => {
@@ -55,6 +60,12 @@ export async function startApp(options: AppOptions) {
   if (saved && saved.state.phase !== 'setup') engine.restore(saved.state, saved.undo, Date.now());
 
   const meaning = options.modelDir ? await loadMeaning(options.modelDir) : null;
+  // A few GB take a while to load, so the game starts without waiting.
+  let judge: Judge | null = null;
+  const judgeLoading = options.llmFile
+    ? loadJudge(options.llmFile).then((loaded) => { judge = loaded; if (loaded) void broadcast(); })
+    : Promise.resolve();
+
   /** Players whose answer is still being judged. The clock waits for them. */
   const judging = new Set<string>();
 
@@ -100,7 +111,7 @@ export async function startApp(options: AppOptions) {
     const address = addresses.find((a) => a.address === chosenAddress)?.address ?? addresses[0]?.address ?? null;
     const base = `${address ?? 'localhost'}:${port}`;
     return {
-      addresses, address, base, phoneSeen, meaning: !!meaning,
+      addresses, address, base, phoneSeen, meaning: !!meaning, judge: !!judge,
       joinUrl: `http://${base}/j/${engine.state.room}`,
       qr: qr.svg,
       pack: {
@@ -159,15 +170,19 @@ export async function startApp(options: AppOptions) {
     const receivedAt = Date.now();
     const question = engine.answering(id);
     let verdictHint: MatchResult | undefined;
-    if (meaning && question && text.trim() && text.length <= 200 && !matchAnswer(text, question.answers).hits.length) {
+    if ((meaning || judge) && question && text.trim() && text.length <= 200 && !matchAnswer(text, question.answers).hits.length) {
       if (judging.has(id)) return { ok: false, error: 'Still checking your last answer.' };
       const before = engine.turnKey();
       judging.add(id);
       try {
-        const budget = new Promise<undefined>((done) => setTimeout(done, MEANING_BUDGET_MS, undefined));
-        verdictHint = await Promise.race([meaning.match(text, question), budget]);
+        if (meaning) {
+          const budget = new Promise<undefined>((done) => setTimeout(done, MEANING_BUDGET_MS, undefined));
+          verdictHint = await Promise.race([meaning.match(text, question), budget]);
+        }
+        if (judge && !verdictHint?.hits.length) verdictHint = await judge(text, question, AbortSignal.timeout(JUDGE_BUDGET_MS));
       } catch (error) {
-        console.error(error);
+        // Out of time or broken: judge it without help.
+        if ((error as Error).name !== 'TimeoutError') console.error(error);
       } finally {
         judging.delete(id);
       }
@@ -175,6 +190,7 @@ export async function startApp(options: AppOptions) {
         schedule();
         return { ok: false, error: 'That turn has already ended.' };
       }
+      engine.giveBackSpeedTime(Date.now() - receivedAt);
     }
     return engine.act(id, { type: 'answer', text, verdictHint }, receivedAt);
   }
@@ -336,6 +352,8 @@ export async function startApp(options: AppOptions) {
   return {
     engine,
     port,
+    /** Settles once the language model has loaded, or been found missing. */
+    judgeLoading,
     async close() {
       closed = true;
       clearTimeout(timer);

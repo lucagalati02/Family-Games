@@ -958,6 +958,11 @@ export class GameEngine {
     return ['faceoff', 'turn', 'steal'].includes(s.phase) && s.activeId === id ? s.question : null;
   }
 
+  /** In the Speed Round one clock covers every question, so time spent judging is returned. */
+  giveBackSpeedTime(ms: number) {
+    if (this.state.phase === 'speed' && ms > 0) this.extendTimer(ms);
+  }
+
   /** Changes whenever the game moves on, so a late judgement is never applied to a new turn. */
   turnKey(): string {
     const s = this.state;

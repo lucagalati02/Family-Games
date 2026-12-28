@@ -15,6 +15,8 @@ import { seeded } from '../helpers.ts';
 const shots = process.env.SHOTS ?? 'data/e2e-shots';
 mkdirSync(shots, { recursive: true });
 process.env.HIVE_DATA = mkdtempSync(join(tmpdir(), 'hive-e2e-'));
+// The script expects its misses to miss, so no language model here.
+process.env.HIVE_LLM = 'off';
 // A throwaway copy: the game saves accepted answers into its pack.
 process.env.HIVE_PACK = join(process.env.HIVE_DATA, 'sample.json');
 copyFileSync('packs/sample.json', process.env.HIVE_PACK);

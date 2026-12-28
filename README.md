@@ -54,7 +54,7 @@ On the test answers written for the sample pack (not collected from real players
 
 | | Right answers counted | Wrong answers counted |
 | --- | --- | --- |
-| Set used to set the thresholds, without meaning | 209 of 218 | 2 of 149 |
+| Set used to set the thresholds, without meaning | 214 of 218 | 2 of 149 |
 | Set used to set the thresholds, with meaning | 217 of 218 | 4 of 149 |
 | Second set of harder paraphrases, without meaning | 11 of 46 | 0 of 54 |
 | Second set of harder paraphrases, with meaning | 26 of 46 | 0 of 54 |

@@ -80,4 +80,5 @@ export const SYNONYMS: string[][] = [
   ['baby', 'infant', 'newborn'],
   ['trash', 'garbage', 'rubbish'],
   ['candy', 'sweets'],
+  ['cheating', 'affair', 'an affair', 'having an affair', 'infidelity', 'adultery', 'cheat', 'cheated', 'unfaithful', 'cheating on spouse'],
 ];

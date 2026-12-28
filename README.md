@@ -57,7 +57,7 @@ On the test answers written for the sample pack (not collected from real players
 | Set used to set the thresholds, without meaning | 209 of 218 | 2 of 149 |
 | Set used to set the thresholds, with meaning | 217 of 218 | 4 of 149 |
 | Second set of harder paraphrases, without meaning | 11 of 46 | 0 of 54 |
-| Second set of harder paraphrases, with meaning | 24 of 46 | 0 of 54 |
+| Second set of harder paraphrases, with meaning | 26 of 46 | 0 of 54 |
 
 Without the model (no internet at install, or an Intel Mac) the game runs on the first four steps.
 

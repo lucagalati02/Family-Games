@@ -4,6 +4,8 @@
  *   1 clean up, 2 same answer, 3 key phrase, 4 typo (and, if available, 5 meaning).
  * The never-count list and negation checks beat every step.
  */
+import { SYNONYMS } from './synonyms.ts';
+
 export interface MatchAnswer {
   text: string;
   key?: string[];
@@ -54,6 +56,19 @@ export function tokens(text: string): string[] {
 }
 
 export const clean = (text: string) => tokens(text).join(' ');
+
+let synonymGroups: Map<string, string[]> | undefined;
+
+/** Each answer's synonyms, leaving out any that belong to another answer on the board. */
+function synonymsFor(answers: MatchAnswer[]): string[][] {
+  synonymGroups ??= new Map(SYNONYMS.flatMap((line) => line.map((w) => [clean(w), line] as const)));
+  const own = answers.map((a) => [a.text, ...a.text.split('/'), ...(a.accept ?? []), ...(a.shared ?? [])].map(clean));
+  const extra = own.map((words) => words.flatMap((w) => synonymGroups!.get(w) ?? []));
+  return extra.map((words, i) => words.filter((word) => {
+    const c = clean(word);
+    return !own.some((other, j) => j !== i && other.includes(c)) && !extra.some((other, j) => j !== i && other.map(clean).includes(c));
+  }));
+}
 
 const negated = (t: string[]) => t.some((w) => NEGATIONS.has(w));
 const sorted = (t: string[]) => [...t].sort().join(' ');
@@ -121,8 +136,9 @@ export function matchAnswer(typed: string, answers: MatchAnswer[]): MatchResult 
   const input = tokens(typed);
   if (!input.length) return { hits: [] };
 
-  const prepared = answers.map((a) => ({
-    wordings: [a.text, ...(a.accept ?? []), ...(a.shared ?? [])].map(tokens),
+  const synonyms = synonymsFor(answers);
+  const prepared = answers.map((a, i) => ({
+    wordings: [a.text, ...(a.accept ?? []), ...(a.shared ?? []), ...synonyms[i]].map(tokens),
     keys: (a.key ?? []).map(tokens),
     banned: (a.reject ?? []).some((r) => sameWords(input, tokens(r))),
   }));

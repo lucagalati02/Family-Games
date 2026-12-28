@@ -44,7 +44,8 @@ The game plays a copy in `data/packs/`, so your edits (including wordings accept
 
 ## How answers are judged
 
-Clean up, same answer (word order and spaces don't matter), key phrase, a small typo
+Clean up, same answer (word order and spaces don't matter, and everyday synonyms in
+`src/match/synonyms.ts` count), key phrase, a small typo
 allowance, and last, meaning: a small model (all-MiniLM-L6-v2) running on the computer. It counts
 an answer only when it is confident and clearly prefers one, and gets 300 ms to decide. Each
 answer can list wordings that never count, and "not" or "no" must agree.
@@ -54,7 +55,7 @@ On the test answers written for the sample pack (not collected from real players
 | | Right answers counted | Wrong answers counted |
 | --- | --- | --- |
 | Set used to set the thresholds, without meaning | 209 of 218 | 2 of 149 |
-| Set used to set the thresholds, with meaning | 216 of 218 | 2 of 149 |
+| Set used to set the thresholds, with meaning | 217 of 218 | 4 of 149 |
 | Second set of harder paraphrases, without meaning | 11 of 46 | 0 of 54 |
 | Second set of harder paraphrases, with meaning | 24 of 46 | 0 of 54 |
 

@@ -69,3 +69,11 @@ test('the editor suggests wordings that are not already there', () => {
   const q = { id: 'q', text: 't', answers: [{ text: 'Snowball fight', points: 10 }] };
   assert.ok(suggestWordings(q, 0).some((s) => s.word === 'snowball'));
 });
+
+test('everyday synonyms count, unless another answer on the board owns the word', () => {
+  const trip = [{ text: 'Lodging' }, { text: 'Airfare' }, { text: 'Food' }];
+  for (const typed of ['hotel', 'stay', 'Hotels', 'motel', 'accommodation']) assert.deepEqual(matchAnswer(typed, trip).hits, [0], typed);
+  assert.deepEqual(matchAnswer('flight', trip).hits, [1]);
+  assert.deepEqual(matchAnswer('home', [{ text: 'House' }, { text: 'Home' }]).hits, [1]);
+  assert.deepEqual(matchAnswer('not a hotel', trip).hits, []);
+});

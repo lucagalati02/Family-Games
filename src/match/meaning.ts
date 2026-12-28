@@ -11,6 +11,9 @@ import { wordpiece } from './wordpiece.ts';
 /** Chosen on tests/corpus.ts so that the step lets no extra wrong answer through. */
 const MIN_SCORE = 0.87;
 const MIN_LEAD = 0.1;
+/** Second check, on the words alone: the question can blur two close answers together. */
+const PLAIN_SCORE = 0.7;
+const PLAIN_LEAD = 0.3;
 
 export interface MeaningQuestion { text: string; answers: MatchAnswer[] }
 export interface Meaning {
@@ -19,8 +22,8 @@ export interface Meaning {
   warm(question: MeaningQuestion): void;
 }
 
-const wordings = (q: MeaningQuestion, a: MatchAnswer) =>
-  [a.text, ...(a.accept ?? []), ...(a.key ?? [])].map((w) => `${q.text}: ${w.toLowerCase()}`);
+const wordings = (a: MatchAnswer, prefix: string) =>
+  [a.text, ...(a.accept ?? []), ...(a.key ?? [])].map((w) => prefix + w.toLowerCase());
 
 /** Null when the model has not been downloaded or cannot run here. */
 export async function loadMeaning(dir: string): Promise<Meaning | null> {
@@ -30,19 +33,24 @@ export async function loadMeaning(dir: string): Promise<Meaning | null> {
     await embed('warm up');
     return {
       async match(typed, question) {
-        const value = await embed(`${question.text}: ${typed.toLowerCase()}`);
-        const scores = await Promise.all(question.answers.map(async (answer) => {
-          const all = await Promise.all(wordings(question, answer).map(embed));
-          return Math.max(...all.map((other) => value.reduce((sum, x, i) => sum + x * other[i], 0)));
-        }));
-        const [best, second = 0] = [...scores].sort((a, b) => b - a);
-        const index = scores.indexOf(best);
-        const sure = best >= MIN_SCORE && best - second >= MIN_LEAD &&
-          meaningCandidates(typed, question.answers).includes(index);
-        return sure ? { hits: [index], step: 'meaning' } : { hits: [] };
+        const clear = async (prefix: string, minScore: number, minLead: number) => {
+          const value = await embed(prefix + typed.toLowerCase());
+          const scores = await Promise.all(question.answers.map(async (answer) => {
+            const all = await Promise.all(wordings(answer, prefix).map(embed));
+            return Math.max(...all.map((other) => value.reduce((sum, x, i) => sum + x * other[i], 0)));
+          }));
+          const [best, second = 0] = [...scores].sort((a, b) => b - a);
+          const index = scores.indexOf(best);
+          return best >= minScore && best - second >= minLead &&
+            meaningCandidates(typed, question.answers).includes(index) ? index : null;
+        };
+        const index = await clear(`${question.text}: `, MIN_SCORE, MIN_LEAD) ?? await clear('', PLAIN_SCORE, PLAIN_LEAD);
+        return index == null ? { hits: [] } : { hits: [index], step: 'meaning' };
       },
       warm(question) {
-        for (const answer of question.answers) for (const w of wordings(question, answer)) void embed(w);
+        for (const prefix of [`${question.text}: `, '']) {
+          for (const answer of question.answers) for (const w of wordings(answer, prefix)) void embed(w);
+        }
       },
     };
   } catch (error) {

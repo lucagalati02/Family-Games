@@ -57,6 +57,8 @@ test('step 5 never overrides the never-count list or "not"', { skip }, async () 
   const q = { text: 'Name a plant complaint', answers: [{ text: 'Not enough water', reject: ['dry soil'] }] };
   assert.equal((await meaning!.match('dry soil', q)).hits.length, 0);
   assert.equal((await meaning!.match('enough water', q)).hits.length, 0);
+  const dessert = { text: 'Name a dessert', answers: [{ text: 'Apple pie' }, { text: 'Ice cream' }] };
+  assert.equal((await meaning!.match('pumpkin pie', dessert)).hits.length, 0);
 });
 
 test('a phone’s answer can be matched by meaning on the live server', { skip }, async () => {

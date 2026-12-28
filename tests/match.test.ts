@@ -77,3 +77,13 @@ test('everyday synonyms count, unless another answer on the board owns the word'
   assert.deepEqual(matchAnswer('home', [{ text: 'House' }, { text: 'Home' }]).hits, [1]);
   assert.deepEqual(matchAnswer('not a hotel', trip).hits, []);
 });
+
+test('a phrase said a little differently counts, a different thing does not', () => {
+  const one = (typed: string, ...texts: string[]) => matchAnswer(typed, texts.map((text) => ({ text }))).hits;
+  assert.deepEqual(one('taking the trash out', 'Take out trash', 'Wash dishes'), [0]);
+  assert.deepEqual(one('brushing your teeth', 'Brush teeth', 'Shower'), [0]);
+  assert.deepEqual(one('playing video games', 'Play games', 'Read'), [0]);
+  assert.deepEqual(one('not enough sun', 'Not enough water'), []);
+  assert.deepEqual(one('pumpkin pie', 'Apple pie'), []);
+  assert.deepEqual(one('butter', 'Peanut butter'), []);
+});

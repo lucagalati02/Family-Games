@@ -15,7 +15,7 @@ export interface MatchAnswer {
   shared?: string[];
 }
 
-export type MatchStep = 'same' | 'key' | 'typo' | 'meaning';
+export type MatchStep = 'same' | 'key' | 'typo' | 'phrase' | 'meaning';
 
 export interface MatchResult {
   /** Indices of the answers that matched. More than one means "be more specific". */
@@ -132,6 +132,25 @@ function containsPhrase(input: string[], phrase: string[], fuzzy: boolean): bool
   return false;
 }
 
+/** Words that rarely change what a phrase is about. */
+const FILLER = new Set(['to', 'for', 'of', 'in', 'on', 'at', 'with', 'and', 'or', 'is', 'are', 'be', 'being', 'get', 'getting', 'go', 'going', 'goes', 'have', 'having', 'has', 'it', 'them', 'that', 'this', 'some', 'someone', 'something', 'very', 'really']);
+
+/** "cooking", "cooked" and "cooks" are one word. */
+function stem(w: string): string {
+  const cut = w.length > 4 ? w.replace(/(ing|ed)$/, '') : w;
+  return cut.replace(/([b-df-hj-np-tv-z])\1$/, '$1').replace(/(?<=..)e$/, '');
+}
+
+/** The words that carry a phrase's meaning. */
+export const content = (t: string[]) => [...new Set(t.filter((w) => !FILLER.has(w)).map(stem))];
+
+/** The same key words in any form or order; a longer phrase may add to two or more of them. */
+function samePhrase(input: string[], target: string[]): boolean {
+  const [small, large] = [content(input), content(target)].sort((a, b) => a.length - b.length);
+  if (!small.length || (small.length < large.length && (small.length < 2 || small.length * 2 < large.length))) return false;
+  return small.every((w) => large.includes(w));
+}
+
 export function matchAnswer(typed: string, answers: MatchAnswer[]): MatchResult {
   const input = tokens(typed);
   if (!input.length) return { hits: [] };
@@ -163,6 +182,10 @@ export function matchAnswer(typed: string, answers: MatchAnswer[]): MatchResult 
     a.wordings.some((w) => negated(w) === inputNegated && typo(w)) ||
     a.keys.some((k) => negated(k) === inputNegated && containsPhrase(input, k, true)));
   if (hits.length) return { hits, step: 'typo' };
+
+  // Step 4b: the same phrase said a little differently. Only when it points at one answer.
+  hits = step((a) => a.wordings.some((w) => negated(w) === inputNegated && samePhrase(input, w)));
+  if (hits.length === 1) return { hits, step: 'phrase' };
 
   return { hits: [] };
 }

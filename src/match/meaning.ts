@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { meaningCandidates, type MatchAnswer, type MatchResult } from './match.ts';
+import { meaningCandidates, tokens, type MatchAnswer, type MatchResult } from './match.ts';
 import { wordpiece } from './wordpiece.ts';
 
 /** Chosen on tests/corpus.ts so that the step lets no extra wrong answer through. */
@@ -25,6 +25,12 @@ export interface Meaning {
 const wordings = (a: MatchAnswer, prefix: string) =>
   [a.text, ...(a.accept ?? []), ...(a.key ?? [])].map((w) => prefix + w.toLowerCase());
 
+/** "Pumpkin pie" is not "apple pie", however alike the model finds them. */
+function otherKind(typed: string, answer: string): boolean {
+  const a = tokens(typed), b = tokens(answer);
+  return a.length === 2 && b.length === 2 && a[1] === b[1] && a[0] !== b[0];
+}
+
 /** Null when the model has not been downloaded or cannot run here. */
 export async function loadMeaning(dir: string): Promise<Meaning | null> {
   if (!existsSync(join(dir, 'model.onnx'))) return null;
@@ -42,7 +48,8 @@ export async function loadMeaning(dir: string): Promise<Meaning | null> {
           const [best, second = 0] = [...scores].sort((a, b) => b - a);
           const index = scores.indexOf(best);
           return best >= minScore && best - second >= minLead &&
-            meaningCandidates(typed, question.answers).includes(index) ? index : null;
+            meaningCandidates(typed, question.answers).includes(index) &&
+            !otherKind(typed, question.answers[index].text) ? index : null;
         };
         const index = await clear(`${question.text}: `, MIN_SCORE, MIN_LEAD) ?? await clear('', PLAIN_SCORE, PLAIN_LEAD);
         return index == null ? { hits: [] } : { hits: [index], step: 'meaning' };
